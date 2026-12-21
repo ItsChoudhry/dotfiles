@@ -1,0 +1,51 @@
+{
+  "herdr": {
+    "PreInvocation": [
+      {
+        "command": "bash '/home/nazuko/.gemini/config/hooks/herdr-agent-state.sh' session",
+        "timeout": 10,
+        "type": "command"
+      }
+    ]
+  },
+  "tmux-notify": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ~/projects/dotfiles/scripts/agy-tmux-notify.py PreInvocation",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "ask_question|notify_user|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/projects/dotfiles/scripts/agy-tmux-notify.py PreToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ask_question|notify_user|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/projects/dotfiles/scripts/agy-tmux-notify.py PostToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ~/projects/dotfiles/scripts/agy-tmux-notify.py Stop",
+        "timeout": 5
+      }
+    ]
+  }
+}
