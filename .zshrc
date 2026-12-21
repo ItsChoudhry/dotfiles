@@ -57,3 +57,7 @@ if [[ -d ~/venv ]]; then
 fi
 
 . "$HOME/.local/share/../bin/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/nazuko/.local/bin:$PATH"
