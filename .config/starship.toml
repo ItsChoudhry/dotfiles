@@ -1,0 +1,118 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 500
+palette = "kanagawa_dragon"
+
+format = """
+$directory\
+$jj_change\
+$jj_bookmark\
+$jj_status\
+$git_branch\
+$git_status\
+$python\
+$rust\
+$nodejs\
+$cmd_duration\
+$line_break\
+$character"""
+
+[profiles]
+transient = "$character"
+
+[palettes.kanagawa_dragon]
+bg       = "#181616"
+fg       = "#c5c9c5"
+muted    = "#a6a69c"
+red      = "#c4746e"
+red_b    = "#E46876"
+green    = "#8a9a7b"
+green_b  = "#87a987"
+yellow   = "#c4b28a"
+yellow_b = "#E6C384"
+blue     = "#8ba4b0"
+blue_b   = "#7FB4CA"
+purple   = "#a292a3"
+purple_b = "#938AA9"
+teal     = "#8ea4a2"
+teal_b   = "#7AA89F"
+orange   = "#b6927b"
+
+[directory]
+style = "bold blue_b"
+truncate_to_repo = false
+truncation_length = 4
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "red"
+
+[jj_change]
+format = "$change "
+prefix_style = "bold purple_b"
+suffix_style = "muted"
+change_offset_style = "bold yellow_b"
+
+[jj_bookmark]
+symbol = " "
+style = "purple_b"
+format = "[$symbol$bookmark(@$remote)$diverged( \\(+$overflow_count\\))]($style) "
+
+[jj_status]
+style = "red_b"
+format = "([$all]($style) )"
+conflicted = "!"
+description_empty = "◌"
+description_present = ""
+immutable = "◆"
+added = "+"
+copied = "="
+deleted = "✘"
+modified = "~"
+renamed = "»"
+
+[git_branch]
+symbol = " "
+style = "purple_b"
+format = "[$symbol$branch]($style) "
+only_attached = true
+ignore_branches = ["refs/jj/root"]
+
+[git_status]
+style = "red_b"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "[+${count}](green_b)"
+renamed = "»"
+deleted = "✘"
+
+[python]
+symbol = " "
+style = "yellow"
+format = "[${symbol}(${virtualenv} )]($style)"
+
+[rust]
+symbol = " "
+style = "orange"
+format = "[$symbol($version )]($style)"
+
+[nodejs]
+symbol = " "
+style = "green"
+format = "[$symbol($version )]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "yellow_b"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold green_b)"
+error_symbol = "[❯](bold red_b)"
+vimcmd_symbol = "[❮](bold yellow_b)"

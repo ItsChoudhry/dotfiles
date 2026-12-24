@@ -1,0 +1,6 @@
+# herdr-spacionizer search paths (matching tmux-sessionizer)
+# One directory per line; add :N to look N levels deep instead of 1.
+
+~/projects
+~
+~/.config
