@@ -90,6 +90,22 @@ if status is-interactive
     set -g fish_color_search_match --background=2D4F67
     set -g fish_color_selection --background=2D4F67
 
+    # Readable LS_COLORS highlights on Kanagawa Dragon (dark ink fg on pastel highlight bg)
+    set -l _ls_overrides "ow=30;42:tw=30;42:st=30;44:su=30;41:sg=30;43:ca=30;41"
+    set -l _ls_base ""
+    if type -q dircolors
+        set _ls_base (dircolors -c | string match -r "'[^']*'" | string trim -c "'")
+    else if type -q gdircolors
+        set _ls_base (gdircolors -c | string match -r "'[^']*'" | string trim -c "'")
+    else if set -q LS_COLORS
+        set _ls_base "$LS_COLORS"
+    end
+    if test -n "$_ls_base"
+        set -gx LS_COLORS (string trim -r -c ':' -- "$_ls_base")":$_ls_overrides:"
+    else
+        set -gx LS_COLORS "$_ls_overrides:"
+    end
+
     # Aliases (from .zshrc + Oh My Zsh git plugin equivalents)
     alias ls='lsd'
     alias l='ls -l'
