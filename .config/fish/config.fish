@@ -1,8 +1,12 @@
-# Fish shell configuration (Ghostty + Starship + Omarchy)
+# Fish shell configuration (Ghostty + Starship, cross-platform macOS & Linux/Omarchy)
 
 set -g fish_greeting
 
 # --- Environment & PATH ---
+if test -d /opt/homebrew/bin
+    fish_add_path -p /opt/homebrew/bin /opt/homebrew/sbin
+end
+
 fish_add_path -p \
     "$HOME/.local/state/omarchy/agent-accounts/bin" \
     "$HOME/.local/bin" \
@@ -12,12 +16,22 @@ fish_add_path -p \
 
 set -gx COLORTERM truecolor
 set -gx HELIX_RUNTIME "$HOME/helix/runtime"
-set -q EDITOR; or set -gx EDITOR "omarchy-launch-editor --inline"
+if not set -q EDITOR
+    if type -q omarchy-launch-editor
+        set -gx EDITOR "omarchy-launch-editor --inline"
+    else
+        set -gx EDITOR nvim
+    end
+end
 set -gx SUDO_EDITOR "$EDITOR"
-set -q BROWSER; or set -gx BROWSER "omarchy-launch-browser"
+if not set -q BROWSER; and type -q omarchy-launch-browser
+    set -gx BROWSER "omarchy-launch-browser"
+end
 set -gx BAT_THEME ansi
-set -gx MANROFFOPT "-c"
-set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+if type -q bat
+    set -gx MANROFFOPT "-c"
+    set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+end
 
 # Load simple `export KEY=VAL` lines from ~/.profile (API keys, etc.), skipping PATH
 if test -r "$HOME/.profile"
@@ -45,8 +59,8 @@ fish_add_path -p \
     "$HOME/bin" \
     "$HOME/.cargo/bin"
 
-# Inherit Wayland display inside herdr panes started over SSH
-if test "$HERDR_ENV" = 1 -a -z "$WAYLAND_DISPLAY"
+# Inherit Wayland display inside herdr panes started over SSH (Linux/systemd)
+if test "$HERDR_ENV" = 1 -a -z "$WAYLAND_DISPLAY"; and type -q systemctl
     set -l _omarchy_wayland (systemctl --user show-environment 2>/dev/null | string match -r '^WAYLAND_DISPLAY=.*' | string replace 'WAYLAND_DISPLAY=' '')
     if test -n "$_omarchy_wayland" -a -S (set -q XDG_RUNTIME_DIR; and echo "$XDG_RUNTIME_DIR"; or echo "/run/user/"(id -u))"/$_omarchy_wayland"
         set -gx WAYLAND_DISPLAY "$_omarchy_wayland"

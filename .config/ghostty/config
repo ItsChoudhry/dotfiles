@@ -1,4 +1,4 @@
-# Ghostty configuration (Kanagawa Dragon + Monaspace Neon Nerd Font + Omarchy Hyprland defaults)
+# Ghostty configuration (Kanagawa Dragon + Monaspace Neon Nerd Font, cross-platform)
 
 # Theme (Kanagawa Dragon, independent of Omarchy's theme switcher)
 theme = Kanagawa Dragon
@@ -6,23 +6,19 @@ theme = Kanagawa Dragon
 # Font (GitHub Monaspace Neon Nerd Font)
 font-family = "MonaspiceNe Nerd Font"
 font-style = Medium
-font-size = 10
-freetype-load-flags = no-hinting
 # Texture healing (calt) enabled; code ligatures kept off
 font-feature = calt
 font-feature = -liga
 font-feature = -dlig
 
-# Window (Omarchy Hyprland defaults)
+# Window
 window-theme = ghostty
 window-padding-x = 14
 window-padding-y = 14
 confirm-close-surface = false
 resize-overlay = never
-gtk-toolbar-style = flat
 
 # Cursor & shell integration
-command = /usr/bin/fish
 cursor-style = block
 cursor-style-blink = false
 shell-integration = detect
@@ -61,6 +57,8 @@ keybind = alt+digit_6=unbind
 keybind = alt+digit_7=unbind
 keybind = alt+digit_8=unbind
 
-# Smooth scrolling & Hyprland performance fix
+# Smooth scrolling
 mouse-scroll-multiplier = 0.95
-async-backend = epoll
+
+# Platform-specific overrides (symlinked by install.sh to linux.conf or macos.conf)
+config-file = ?"~/.config/ghostty/platform.conf"

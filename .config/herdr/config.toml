@@ -14,7 +14,8 @@ panel_bg = "reset"
 surface_dim = "black"
 
 [terminal]
-default_shell = "/usr/bin/fish"
+# Empty uses $SHELL (Fish on both macOS and Linux)
+default_shell = ""
 # Matches -c "#{pane_current_path}" on every split, window, and session
 new_cwd = "follow"
 
